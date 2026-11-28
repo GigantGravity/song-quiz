@@ -17,12 +17,12 @@ LAYOUT: eine ruhige Spalte, max. 640px, mobil zuerst
 :root{--bg:#0f0d14;--panel:#1a1722;--panel2:#231f2e;--ink:#f4f1ea;--mut:#a29cb0;--acc:#1ed760;--bad:#ff5a5f;--line:#322c40}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#2a1f45,var(--bg));background-color:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh}
-main{max-width:640px;margin:0 auto;padding:24px 16px 64px}
-h1{font:400 clamp(32px,7vw,48px)/1.05 "Archivo Black",Impact,sans-serif;margin:8px 0 4px;letter-spacing:-.5px}
+main{max-width:1800px;margin:0 auto;padding:clamp(20px,3vw,48px) clamp(16px,4vw,64px) 64px}
+h1{font:400 clamp(32px,4.5vw,68px)/1.05 "Archivo Black",Impact,sans-serif;margin:8px 0 4px;letter-spacing:-.5px}
 h1 span{color:var(--acc)}
 h2{font:400 22px/1.2 "Archivo Black",sans-serif;margin:0 0 12px}
-.sub{color:var(--mut);margin:0 0 24px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.sub{color:var(--mut);margin:0 0 clamp(20px,2.5vw,36px);font-size:clamp(16px,1.2vw,19px)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.2vw,36px);margin-bottom:16px}
 .hidden{display:none!important}
 button,.btn{font:600 16px Inter,sans-serif;border:0;border-radius:999px;padding:12px 20px;min-height:44px;cursor:pointer;background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
 button:hover{border-color:var(--mut)}
@@ -40,24 +40,24 @@ input[type=text]{flex:1 1 220px}
 .msg{color:var(--mut);font-size:14px;margin-top:10px}
 /* Stufenleiste */
 .stufen{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin-bottom:6px}
-.stufe{height:34px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap;transition:background .25s}
+.stufe{height:clamp(34px,3.2vw,52px);border-radius:8px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-size:clamp(13px,1vw,16px);font-weight:700;color:var(--mut);white-space:nowrap;transition:background .25s}
 .stufe.frei{background:#1f3a2a;color:var(--ink);border-color:#2f6b45}
 .stufe.jetzt{background:var(--acc);color:#06210f;border-color:var(--acc)}
 .stufe.falsch{background:#3d1d22;border-color:#7a2f37;color:#ffb3b6}
-.lauf{height:4px;background:var(--panel2);border-radius:4px;overflow:hidden;margin:10px 0 18px}
+.lauf{height:6px;background:var(--panel2);border-radius:4px;overflow:hidden;margin:10px 0 18px}
 .lauf i{display:block;height:100%;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:left center;will-change:transform}
-.mitte{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0 18px}
-.play{width:104px;height:104px;border-radius:50%;background:var(--acc);border:0;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(30,215,96,.12),0 12px 30px rgba(0,0,0,.5);padding:0}
-.play svg{width:42px;height:42px;fill:#06210f}
+.mitte{display:flex;flex-direction:column;align-items:center;gap:10px;margin:clamp(8px,2vw,32px) 0 clamp(18px,2.5vw,40px)}
+.play{width:clamp(104px,10vw,168px);height:clamp(104px,10vw,168px);border-radius:50%;background:var(--acc);border:0;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(30,215,96,.12),0 12px 30px rgba(0,0,0,.5);padding:0}
+.play svg{width:42%;height:42%;fill:#06210f}
 .play.spielt{animation:puls .6s ease-in-out infinite alternate}
 @keyframes puls{to{box-shadow:0 0 0 18px rgba(30,215,96,.05),0 12px 30px rgba(0,0,0,.5)}}
 @media(prefers-reduced-motion:reduce){.play.spielt{animation:none}.stufe{transition:none}}
-.dauer{font-weight:700;font-size:18px}
-.laut{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px;width:min(280px,100%)}
+.dauer{font-weight:700;font-size:clamp(18px,1.4vw,22px)}
+.laut{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px;width:min(380px,100%)}
 .laut svg{width:22px;height:22px;fill:var(--mut);flex:none}
 .laut span{width:42px;text-align:right;flex:none}
 .laut input{flex:1;accent-color:var(--acc);height:44px;cursor:pointer}
-.versuche{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}
+.versuche{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .versuche li{padding:9px 12px;border-radius:10px;background:var(--panel2);border-left:4px solid var(--line);font-size:15px;overflow-wrap:anywhere}
 .versuche li.x{border-left-color:var(--bad)}
 .versuche li.skip{border-left-color:var(--mut);color:var(--mut)}
@@ -71,6 +71,21 @@ input[type=text]{flex:1 1 220px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
 .stats b{display:block;font:400 26px "Archivo Black",sans-serif}
 .stats span{color:var(--mut);font-size:13px}
+/* Breites Layout: links Spieler, rechts Tipps + Statistik */
+.spiel{display:grid;gap:16px;align-items:start}
+.spiel .card{margin-bottom:0}
+.seite{display:grid;gap:16px}
+.versuche:empty::before{content:"No guesses yet – press play and start guessing.";color:var(--mut);font-size:15px}
+.setup-l>:last-child{margin-bottom:0}
+@media(min-width:960px){
+  .spiel{grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr)}
+  .seite{position:sticky;top:24px}
+  #setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+  #setup .drop{padding:72px 24px;font-size:18px}
+}
+/* Sehr große Bildschirme (1440p, 4K): alles proportional vergrößern */
+@media(min-width:2200px){main{zoom:1.25}}
+@media(min-width:3000px){main{zoom:1.9}}
 .kopf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 @media(max-width:600px){.stufe{font-size:11px;height:30px}.stufen{gap:4px}.loesung img{width:84px;height:84px}}
 </style>
@@ -82,29 +97,33 @@ input[type=text]{flex:1 1 220px}
 
   <!-- SETUP -->
   <section id="setup" class="card">
+    <div class="setup-l">
     <h2>Load a playlist</h2>
     <ol class="steps">
       <li>Open <a href="https://exportify.net" target="_blank" rel="noopener">exportify.net</a> and log in with Spotify.</li>
       <li>Click <b>Export</b> next to your playlist to download a <b>.csv</b> file.</li>
       <li>Drop the file here (multiple playlists work too).</li>
     </ol>
-    <label class="drop" id="drop">
-      <input type="file" id="datei" accept=".csv,text/csv" multiple>
-      <b>Choose a CSV file</b> or drag it here
-    </label>
-    <div class="row" style="margin-top:14px">
+    <div class="row">
       <label for="land">Song catalog:</label>
       <select id="land">
         <option value="DE">Germany</option><option value="AT">Austria</option>
         <option value="CH">Switzerland</option><option value="US">USA</option><option value="GB">UK</option>
       </select>
     </div>
+    </div>
+    <div class="setup-r">
+    <label class="drop" id="drop">
+      <input type="file" id="datei" accept=".csv,text/csv" multiple>
+      <b>Choose a CSV file</b> or drag it here
+    </label>
     <p class="msg" id="setupMsg"></p>
     <div class="row hidden" id="weiterRow"><button class="primary" id="start">Start game</button><button id="loeschen">Remove playlist</button></div>
+    </div>
   </section>
 
   <!-- SPIEL -->
-  <section id="spiel" class="hidden">
+  <section id="spiel" class="spiel hidden">
     <div class="card">
       <div class="kopf" style="margin-bottom:14px">
         <h2 style="margin:0" id="songNr">Song 1</h2>
@@ -123,7 +142,6 @@ input[type=text]{flex:1 1 220px}
           <span id="lautWert">70%</span>
         </label>
       </div>
-      <ul class="versuche" id="versuche"></ul>
 
       <div id="rateBox">
         <form class="row" id="rateForm" autocomplete="off">
@@ -149,11 +167,17 @@ input[type=text]{flex:1 1 220px}
       <p class="msg" id="spielMsg"></p>
     </div>
 
+    <aside class="seite">
+    <div class="card">
+      <h2>Your guesses</h2>
+      <ul class="versuche" id="versuche"></ul>
+    </div>
     <div class="card stats">
       <div><b id="sPunkte">0</b><span>Points</span></div>
       <div><b id="sErraten">0/0</b><span>guessed</span></div>
       <div><b id="sSchnitt">–</b><span>Avg. stage</span></div>
     </div>
+    </aside>
   </section>
 </main>
 
