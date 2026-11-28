@@ -98,7 +98,7 @@ footer a{color:var(--mut)}
 .platte{--c:clamp(112px,12vw,210px);position:relative;width:var(--c);height:var(--c);flex:none;margin-right:calc(var(--c)*.42);perspective:800px}
 #cover{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;object-fit:cover;z-index:2;background:var(--panel2);
   box-shadow:0 14px 30px rgba(0,0,0,.55);opacity:0}
-.vinyl{position:absolute;inset:5%;z-index:1;transform:translateX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) .55s}
+.vinyl{position:absolute;inset:5%;z-index:1;transform:translateX(0);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1) .55s}
 .scheibe{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;
   background:radial-gradient(circle,transparent 30%,rgba(255,255,255,.06) 31%,transparent 33%),
              repeating-radial-gradient(circle,#0b0b0d 0 2px,#18181c 2px 4px);
@@ -108,7 +108,7 @@ footer a{color:var(--mut)}
 .scheibe::after{content:"";width:5%;height:5%;border-radius:50%;background:var(--panel)}
 /* Zustand "zeigen": Cover klappt herein, Platte gleitet raus */
 .platte.zeigen #cover{animation:coverRein .8s cubic-bezier(.2,.9,.25,1.15) forwards}
-.platte.zeigen .vinyl{transform:translateX(46%)}
+.platte.zeigen .vinyl{transform:translateX(46%);opacity:1}
 .platte.dreht .scheibe{animation-play-state:running}
 .zeigen ~ div .t,.zeigen ~ div .a,.zeigen ~ div a{animation:textRein .6s ease-out both}
 .zeigen ~ div .t{animation-delay:.35s}.zeigen ~ div .a{animation-delay:.5s}.zeigen ~ div a{animation-delay:.65s}
@@ -414,7 +414,7 @@ async function naechsterSong() {
   stufe = 0; vorbei = false; versuche = []; aktuell = null;
   $('play').disabled = true; $('dauer').textContent = 'Finding song …';
   $('rateBox').classList.remove('hidden'); $('loesungBox').classList.add('hidden');
-  $('platte').classList.remove('zeigen', 'dreht');
+  coverZeigen('');   // altes Cover weg, laufende Ladevorgänge ungültig
   $('rate').value = ''; schliessen(); $('spielMsg').textContent = '';
   render();
   // Songs überspringen, die bei iTunes nicht gefunden werden
@@ -487,20 +487,26 @@ function abspielen(bis, ab = 0) {
   }).catch(() => { $('spielMsg').textContent = 'Playback was blocked by the browser – click again.'; });
 }
 // Cover laden und erst dann die Animation starten (sonst klappt ein leeres Bild herein)
+let coverNr = 0;   // zählt hoch bei jedem Song – alte Ladevorgänge erkennen wir daran
 function coverZeigen(url) {
-  const platte = $('platte'), bild = $('cover');
+  const platte = $('platte'), bild = $('cover'), label = $('vinylLabel');
+  const meineNr = ++coverNr;
   platte.classList.remove('zeigen', 'dreht');
+  // Altes Cover sofort entfernen, damit es nie kurz durchblitzt
+  bild.removeAttribute('src'); label.removeAttribute('src');
   if (!url) { platte.classList.add('hidden'); return; }
   platte.classList.remove('hidden');
-  const los = () => {
-    void platte.offsetWidth;                 // Reflow erzwingen → Animation startet sicher von vorne
+  // Neues Cover unsichtbar vorladen; erst wenn es komplett da ist, wird es angezeigt
+  const vorlader = new Image();
+  vorlader.onload = () => {
+    if (meineNr !== coverNr) return;          // inzwischen läuft schon ein anderer Song → ignorieren
+    bild.src = url; label.src = url;
+    void platte.offsetWidth;                  // Reflow erzwingen → Animation startet sicher von vorne
     platte.classList.add('zeigen');
     if (!audio.paused) platte.classList.add('dreht');
   };
-  bild.onload = los;
-  bild.onerror = () => platte.classList.add('hidden');
-  bild.src = url; $('vinylLabel').src = url;
-  if (bild.complete && bild.naturalWidth) los();   // Bild war schon im Cache
+  vorlader.onerror = () => { if (meineNr === coverNr) platte.classList.add('hidden'); };
+  vorlader.src = url;
 }
 // Platte dreht sich nur, solange nach der Auflösung Musik läuft
 audio.addEventListener('playing', () => $('platte').classList.toggle('dreht', vorbei && $('platte').classList.contains('zeigen')));
