@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -78,29 +78,29 @@ input[type=text]{flex:1 1 220px}
 <body>
 <main>
   <h1>Song<span>-</span>Quiz</h1>
-  <p class="sub">Erkennst du den Song nach 0,1 Sekunden? Nur Songs aus deiner eigenen Spotify-Playlist.</p>
+  <p class="sub">Can you name the song after 0.1 seconds? Only songs from your own Spotify playlist.</p>
 
   <!-- SETUP -->
   <section id="setup" class="card">
-    <h2>Playlist laden</h2>
+    <h2>Load a playlist</h2>
     <ol class="steps">
-      <li>Öffne <a href="https://exportify.net" target="_blank" rel="noopener">exportify.net</a> und melde dich mit Spotify an.</li>
-      <li>Klicke bei deiner Playlist auf <b>Export</b> – du bekommst eine <b>.csv</b>-Datei.</li>
-      <li>Zieh die Datei hier rein (mehrere Playlists gehen auch).</li>
+      <li>Open <a href="https://exportify.net" target="_blank" rel="noopener">exportify.net</a> and log in with Spotify.</li>
+      <li>Click <b>Export</b> next to your playlist to download a <b>.csv</b> file.</li>
+      <li>Drop the file here (multiple playlists work too).</li>
     </ol>
     <label class="drop" id="drop">
       <input type="file" id="datei" accept=".csv,text/csv" multiple>
-      <b>CSV-Datei auswählen</b> oder hierher ziehen
+      <b>Choose a CSV file</b> or drag it here
     </label>
     <div class="row" style="margin-top:14px">
-      <label for="land">Song-Katalog:</label>
+      <label for="land">Song catalog:</label>
       <select id="land">
-        <option value="DE">Deutschland</option><option value="AT">Österreich</option>
-        <option value="CH">Schweiz</option><option value="US">USA</option><option value="GB">UK</option>
+        <option value="DE">Germany</option><option value="AT">Austria</option>
+        <option value="CH">Switzerland</option><option value="US">USA</option><option value="GB">UK</option>
       </select>
     </div>
     <p class="msg" id="setupMsg"></p>
-    <div class="row hidden" id="weiterRow"><button class="primary" id="start">Spiel starten</button><button id="loeschen">Playlist entfernen</button></div>
+    <div class="row hidden" id="weiterRow"><button class="primary" id="start">Start game</button><button id="loeschen">Remove playlist</button></div>
   </section>
 
   <!-- SPIEL -->
@@ -108,29 +108,29 @@ input[type=text]{flex:1 1 220px}
     <div class="card">
       <div class="kopf" style="margin-bottom:14px">
         <h2 style="margin:0" id="songNr">Song 1</h2>
-        <button id="wechseln">Playlist wechseln</button>
+        <button id="wechseln">Change playlist</button>
       </div>
       <div class="stufen" id="stufen"></div>
       <div class="lauf"><i id="lauf"></i></div>
       <div class="mitte">
-        <button class="play" id="play" aria-label="Ausschnitt abspielen" disabled>
+        <button class="play" id="play" aria-label="Play snippet" disabled>
           <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
         </button>
-        <div class="dauer" id="dauer">Lädt …</div>
+        <div class="dauer" id="dauer">Loading …</div>
         <label class="laut" for="lautstaerke">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4z"/></svg>
-          <input type="range" id="lautstaerke" min="0" max="100" value="70" aria-label="Lautstärke">
-          <span id="lautWert">70 %</span>
+          <input type="range" id="lautstaerke" min="0" max="100" value="70" aria-label="Volume">
+          <span id="lautWert">70%</span>
         </label>
       </div>
       <ul class="versuche" id="versuche"></ul>
 
       <div id="rateBox">
         <form class="row" id="rateForm" autocomplete="off">
-          <input type="text" id="rate" list="songliste" placeholder="Songtitel eingeben …" aria-label="Dein Tipp">
+          <input type="text" id="rate" list="songliste" placeholder="Type a song title …" aria-label="Your guess">
           <datalist id="songliste"></datalist>
-          <button class="primary" type="submit">Raten</button>
-          <button type="button" id="skip">Überspringen</button>
+          <button class="primary" type="submit">Guess</button>
+          <button type="button" id="skip">Skip</button>
         </form>
       </div>
 
@@ -139,20 +139,20 @@ input[type=text]{flex:1 1 220px}
         <div class="loesung">
           <img id="cover" alt="">
           <div><div class="t" id="lTitel"></div><div class="a" id="lArtist"></div>
-            <a id="lLink" target="_blank" rel="noopener">Auf Spotify öffnen</a></div>
+            <a id="lLink" target="_blank" rel="noopener">Open in Spotify</a></div>
         </div>
         <div class="row" style="margin-top:16px">
-          <button id="ganz">Ganzen Ausschnitt hören</button>
-          <button class="primary" id="weiter">Nächster Song</button>
+          <button id="ganz">Hear full snippet</button>
+          <button class="primary" id="weiter">Next song</button>
         </div>
       </div>
       <p class="msg" id="spielMsg"></p>
     </div>
 
     <div class="card stats">
-      <div><b id="sPunkte">0</b><span>Punkte</span></div>
-      <div><b id="sErraten">0/0</b><span>erraten</span></div>
-      <div><b id="sSchnitt">–</b><span>Ø Stufe</span></div>
+      <div><b id="sPunkte">0</b><span>Points</span></div>
+      <div><b id="sErraten">0/0</b><span>guessed</span></div>
+      <div><b id="sSchnitt">–</b><span>Avg. stage</span></div>
     </div>
   </section>
 </main>
@@ -215,7 +215,7 @@ function csvZuSongs(text) {
   const iAlbum = spalte(kopf, 'album name', 'album');
   const iUri = spalte(kopf, 'track uri', 'spotify uri', 'uri');
   const iPrev = spalte(kopf, 'preview url', 'preview');
-  if (iTitel < 0 || iArtist < 0) throw new Error('Spalten „Track Name“ und „Artist Name(s)“ nicht gefunden.');
+  if (iTitel < 0 || iArtist < 0) throw new Error('Columns "Track Name" and "Artist Name(s)" not found.');
   return z.slice(1).map(r => ({
     titel: (r[iTitel] || '').trim(),
     artists: (r[iArtist] || '').split(/,|;/).map(a => a.trim()).filter(Boolean),
@@ -229,7 +229,7 @@ async function dateienLaden(liste) {
   const neu = [];
   try {
     for (const f of liste) neu.push(...csvZuSongs(await f.text()));
-  } catch (e) { $('setupMsg').textContent = 'Fehler: ' + e.message; return; }
+  } catch (e) { $('setupMsg').textContent = 'Error: ' + e.message; return; }
   // Doppelte entfernen (gleiche URI oder gleicher Titel+Artist)
   const gesehen = new Set(songs.map(schluessel));
   for (const s of neu) { const k = schluessel(s); if (!gesehen.has(k)) { gesehen.add(k); songs.push(s); } }
@@ -239,7 +239,7 @@ async function dateienLaden(liste) {
 const schluessel = s => s.uri || norm(s.titel) + '|' + norm(s.artists[0]);
 
 function setupAnzeigen() {
-  $('setupMsg').textContent = songs.length ? `${songs.length} Songs geladen. Du kannst weitere CSVs hinzufügen.` : '';
+  $('setupMsg').textContent = songs.length ? `${songs.length} songs loaded. You can add more CSV files.` : '';
   $('weiterRow').classList.toggle('hidden', !songs.length);
 }
 
@@ -260,10 +260,10 @@ function jsonp(url) {
   return new Promise((ok, fehler) => {
     const name = 'cb_' + Math.random().toString(36).slice(2);
     const s = document.createElement('script');
-    const t = setTimeout(() => { aufraeumen(); fehler(new Error('Zeitüberschreitung')); }, 8000);
+    const t = setTimeout(() => { aufraeumen(); fehler(new Error('Timeout')); }, 8000);
     function aufraeumen() { clearTimeout(t); delete window[name]; s.remove(); }
     window[name] = daten => { aufraeumen(); ok(daten); };
-    s.onerror = () => { aufraeumen(); fehler(new Error('Netzwerkfehler')); };
+    s.onerror = () => { aufraeumen(); fehler(new Error('Network error')); };
     s.src = url + '&callback=' + name;
     document.head.appendChild(s);
   });
@@ -273,7 +273,7 @@ function jsonp(url) {
 async function itunesSuche(url) {
   try {
     const r = await fetch(url);
-    if (!r.ok) throw new Error('HTTP ' + r.status + (r.status === 403 || r.status === 429 ? ' (zu viele Anfragen – kurz warten)' : ''));
+    if (!r.ok) throw new Error('HTTP ' + r.status + (r.status === 403 || r.status === 429 ? ' (too many requests – wait a moment)' : ''));
     return await r.json();
   } catch (e1) {
     try { return await jsonp(url); }
@@ -323,7 +323,7 @@ function spielStarten() {
 async function naechsterSong() {
   stoppen();
   stufe = 0; vorbei = false; versuche = []; aktuell = null;
-  $('play').disabled = true; $('dauer').textContent = 'Suche Song …';
+  $('play').disabled = true; $('dauer').textContent = 'Finding song …';
   $('rateBox').classList.remove('hidden'); $('loesungBox').classList.add('hidden');
   $('rate').value = ''; $('spielMsg').textContent = '';
   render();
@@ -335,12 +335,12 @@ async function naechsterSong() {
       const t = await vorschauFinden(s);
       if (t && await audioLaden(t.url)) { aktuell = s; break; }
     } catch (e) {
-      console.error('Song-Suche fehlgeschlagen:', e);
+      console.error('Song search failed:', e);
       if (++fehlversuche >= 3) {
-        $('dauer').textContent = 'Keine Verbindung zur Song-Suche.';
-        $('spielMsg').textContent = 'Details: ' + e.message + (location.protocol === 'file:' || location.protocol.startsWith('http') ? '' : ' – Öffne die Datei direkt im Browser, nicht in einer Vorschau.');
+        $('dauer').textContent = 'Can\'t reach the song search.';
+        $('spielMsg').textContent = 'Details: ' + e.message + (location.protocol === 'file:' || location.protocol.startsWith('http') ? '' : ' – Open the file directly in your browser, not in a preview.');
         pos -= fehlversuche;   // diese Songs beim nächsten Versuch nicht verlieren
-        $('weiter').textContent = 'Nochmal versuchen';
+        $('weiter').textContent = 'Try again';
         $('rateBox').classList.add('hidden'); $('loesungBox').classList.remove('hidden');
         $('ergebnis').textContent = ''; $('lTitel').textContent = ''; $('lArtist').textContent = '';
         $('cover').classList.add('hidden'); $('lLink').classList.add('hidden'); $('ganz').classList.add('hidden');
@@ -348,10 +348,10 @@ async function naechsterSong() {
       }
     }
   }
-  $('weiter').textContent = 'Nächster Song'; $('ganz').classList.remove('hidden');
+  $('weiter').textContent = 'Next song'; $('ganz').classList.remove('hidden');
   if (!aktuell) {
-    $('dauer').textContent = 'Playlist durchgespielt!';
-    $('spielMsg').textContent = 'Klicke auf „Playlist wechseln“ oder lade die Seite neu für eine neue Runde.';
+    $('dauer').textContent = 'You finished the playlist!';
+    $('spielMsg').textContent = 'Click "Change playlist" or reload the page to play again.';
     return;
   }
   $('songNr').textContent = `Song ${stats.gespielt + 1}`;
@@ -385,7 +385,7 @@ function abspielen(bis, ab = 0) {
       laufId = requestAnimationFrame(schritt);
     };
     laufId = requestAnimationFrame(schritt);
-  }).catch(() => { $('spielMsg').textContent = 'Abspielen wurde vom Browser blockiert – nochmal klicken.'; });
+  }).catch(() => { $('spielMsg').textContent = 'Playback was blocked by the browser – click again.'; });
 }
 function stoppen() {
   cancelAnimationFrame(laufId); audio.pause(); $('play').classList.remove('spielt');
@@ -402,7 +402,7 @@ function raten(text) {
 }
 function ueberspringen() {
   if (vorbei || !aktuell) return;
-  versuche.push({typ:'skip', text:'Übersprungen'});
+  versuche.push({typ:'skip', text:'Skipped'});
   naechsteStufe();
 }
 function naechsteStufe() {
@@ -417,8 +417,8 @@ function rundeEnde(gewonnen) {
   vorbei = true; stats.gespielt++;
   if (gewonnen) { stats.erraten++; stats.punkte += STUFEN.length - stufe; stats.stufenSumme += stufe + 1; }
   $('ergebnis').textContent = gewonnen
-    ? `Richtig nach ${sek(STUFEN[stufe])}! +${STUFEN.length - stufe} Punkte`
-    : 'Leider nicht erraten.';
+    ? `Correct after ${sek(STUFEN[stufe])}! +${STUFEN.length - stufe} points`
+    : 'Not guessed this time.';
   $('ergebnis').className = 'ergebnis ' + (gewonnen ? 'gut' : 'schlecht');
   $('lTitel').textContent = aktuell.titel;
   $('lArtist').textContent = aktuell.artists.join(', ') + (aktuell.album ? ' · ' + aktuell.album : '');
@@ -435,7 +435,7 @@ function rundeEnde(gewonnen) {
 }
 
 // ===== Anzeige =====
-const sek = s => (s < 1 ? s.toString().replace('.', ',') : s) + ' s';
+const sek = s => s + 's';
 const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function render() {
@@ -446,14 +446,14 @@ function render() {
     return `<div class="${k}">${sek(s)}</div>`;
   }).join('');
   $('versuche').innerHTML = versuche.map(v => `<li class="${v.typ}">${esc(v.text)}</li>`).join('');
-  $('dauer').textContent = aktuell ? (vorbei ? 'Auflösung' : `Stufe ${stufe + 1}/${STUFEN.length} · ${sek(STUFEN[stufe])}`) : $('dauer').textContent;
-  $('skip').textContent = stufe < STUFEN.length - 1 ? `Überspringen (+${sek(STUFEN[stufe + 1])})` : 'Aufgeben';
+  $('dauer').textContent = aktuell ? (vorbei ? 'Answer' : `Stage ${stufe + 1}/${STUFEN.length} · ${sek(STUFEN[stufe])}`) : $('dauer').textContent;
+  $('skip').textContent = stufe < STUFEN.length - 1 ? `Skip (+${sek(STUFEN[stufe + 1])})` : 'Give up';
   $('lauf').style.width = '0';
 }
 function statsZeigen() {
   $('sPunkte').textContent = stats.punkte;
   $('sErraten').textContent = `${stats.erraten}/${stats.gespielt}`;
-  $('sSchnitt').textContent = stats.erraten ? (stats.stufenSumme / stats.erraten).toFixed(1).replace('.', ',') : '–';
+  $('sSchnitt').textContent = stats.erraten ? (stats.stufenSumme / stats.erraten).toFixed(1) : '–';
 }
 
 // ===== Events =====
@@ -482,7 +482,7 @@ document.addEventListener('keydown', e => {
 function lautSetzen(wert) {
   audio.volume = wert / 100;
   $('lautstaerke').value = wert;
-  $('lautWert').textContent = wert + ' %';
+  $('lautWert').textContent = wert + '%';
   try { localStorage.setItem('songquiz-laut', wert); } catch (e) {}
 }
 $('lautstaerke').addEventListener('input', e => lautSetzen(+e.target.value));
